@@ -1,0 +1,2066 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace preferences, favorite tool IDs, and recently used tool IDs synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name from auth provider or user profile.",
+          "maxLength": 100
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Optional user full name.",
+          "maxLength": 100
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short personal biography.",
+          "maxLength": 300
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional HTTPS profile photo URL.",
+          "maxLength": 1000
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Preferred UI color theme."
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["blue-violet", "electric-blue", "royal-violet"],
+          "description": "Preferred LifeHub accent gradient preset."
+        },
+        "themeColorPreset": {
+          "type": "string",
+          "enum": ["default-navy", "blue", "purple", "violet", "green", "pink", "red", "custom"],
+          "description": "Preferred LifeHub color theme preset."
+        },
+        "customAccentHex": {
+          "type": "string",
+          "description": "Optional custom hex accent color (#RRGGBB).",
+          "maxLength": 7
+        },
+        "backgroundAppearance": {
+          "type": "string",
+          "enum": ["ambient-glow", "gradient", "solid"],
+          "description": "Preferred backdrop style."
+        },
+        "cardAppearance": {
+          "type": "string",
+          "enum": ["glass", "bordered", "elevated"],
+          "description": "Preferred surface card appearance."
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["small", "medium", "large"],
+          "description": "Preferred UI text scale."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "sw", "fr", "ar", "es", "pt", "de", "it", "zh", "hi", "lg", "tr", "id", "ja", "ko"],
+          "description": "Preferred UI language code."
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Bounded list of up to 50 favorite tool IDs."
+        },
+        "recentTools": {
+          "type": "array",
+          "description": "Bounded list of up to 20 recently opened tool IDs."
+        },
+        "searchHistory": {
+          "type": "array",
+          "description": "Bounded list of up to 15 recent global search queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "theme", "favorites", "recentTools", "createdAt", "updatedAt"]
+    },
+    "CalendarNote": {
+      "title": "CalendarNote",
+      "description": "Personal calendar date note created in the Everyday Calendar tool.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO date key (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "text": {
+          "type": "string",
+          "description": "Note content.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "dateKey", "text", "createdAt", "updatedAt"]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "User-created study flashcard deck with up to 50 cards.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Deck title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subject": {
+          "type": "string",
+          "description": "Optional subject label for organization.",
+          "maxLength": 40
+        },
+        "folder": {
+          "type": "string",
+          "description": "Optional folder label for organization.",
+          "maxLength": 50
+        },
+        "cards": {
+          "type": "array",
+          "description": "Array of up to 50 flashcard objects with id, front, back, and optional mastered/status/hasImage metadata."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "cards", "createdAt", "updatedAt"]
+    },
+    "WallpaperCreation": {
+      "title": "WallpaperCreation",
+      "description": "Saved custom Wallpaper Studio design metadata synced for signed-in users (full custom photo binary stays in browser IndexedDB).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Wallpaper design title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Wallpaper category or template style.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "width": {
+          "type": "integer",
+          "description": "Canvas width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Canvas height in pixels."
+        },
+        "designJson": {
+          "type": "string",
+          "description": "Bounded serialized Wallpaper Studio design state (excluding large raw photo binaries).",
+          "minLength": 2,
+          "maxLength": 120000
+        },
+        "previewDataUrl": {
+          "type": "string",
+          "description": "Optional compact compressed JPEG preview thumbnail.",
+          "maxLength": 80000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "category", "width", "height", "designJson", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Stock inventory product tracked in the Stock Inventory Tracker.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "description": "Product SKU code.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "description": "Product name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "purchasePrice": {
+          "type": "number",
+          "description": "Unit purchase cost."
+        },
+        "sellingPrice": {
+          "type": "number",
+          "description": "Unit selling price."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Current stock units on hand."
+        },
+        "lowStockThreshold": {
+          "type": "integer",
+          "description": "Minimum stock count before low-stock alert."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sku",
+        "name",
+        "category",
+        "purchasePrice",
+        "sellingPrice",
+        "quantity",
+        "lowStockThreshold",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseEntry": {
+      "title": "ExpenseEntry",
+      "description": "Business expense entry tracked in the Expense Tracker.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Rent", "Transport", "Food", "Salaries", "Utilities", "Marketing", "Supplies", "Other expenses"],
+          "description": "Expense category."
+        },
+        "description": {
+          "type": "string",
+          "description": "Expense description.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "amount": {
+          "type": "number",
+          "description": "Expense amount."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method used.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "date", "category", "description", "amount", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Metadata for uploaded or processed PDF/Document workspace files (raw binary files remain privately on-device in IndexedDB).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "User-editable document display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "originalName": {
+          "type": "string",
+          "description": "Original uploaded or generated filename.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Document MIME type.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sourceKind": {
+          "type": "string",
+          "enum": ["pdf", "docx", "doc", "txt", "image"],
+          "description": "Normalized document category."
+        },
+        "toolId": {
+          "type": "string",
+          "description": "Tool ID that uploaded or processed the document.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["uploaded", "processing", "completed", "error"],
+          "description": "Current processing state."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the document is starred as a favourite."
+        },
+        "origSizeBytes": {
+          "type": "integer",
+          "description": "Original input file size in bytes."
+        },
+        "outputSizeBytes": {
+          "type": "integer",
+          "description": "Processed output file size in bytes."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Page count if applicable."
+        },
+        "summaryNote": {
+          "type": "string",
+          "description": "Optional status note or error summary.",
+          "maxLength": 300
+        },
+        "previewThumbUrl": {
+          "type": "string",
+          "description": "Optional compact compressed JPEG preview thumbnail.",
+          "maxLength": 60000
+        },
+        "storageUrl": {
+          "type": "string",
+          "description": "Optional HTTPS Firebase Storage download URL for synced document file.",
+          "maxLength": 1000
+        },
+        "hasCloudFile": {
+          "type": "boolean",
+          "description": "Whether the binary file is stored in Firebase Storage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "originalName",
+        "mimeType",
+        "sourceKind",
+        "toolId",
+        "status",
+        "favorite",
+        "origSizeBytes",
+        "outputSizeBytes",
+        "pageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GraphicDesignProject": {
+      "title": "GraphicDesignProject",
+      "description": "Saved Graphic Design Studio project or Color Palette synced for signed-in users (custom uploaded photo binaries stay in browser IndexedDB).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["design", "palette"],
+          "description": "Whether this item is a canvas design project or a saved color palette."
+        },
+        "toolId": {
+          "type": "string",
+          "description": "Graphic design tool ID associated with the project.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "description": "Project or palette display title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Template or project category.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "width": {
+          "type": "integer",
+          "description": "Primary page width in pixels (0 for color palettes)."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Primary page height in pixels (0 for color palettes)."
+        },
+        "designJson": {
+          "type": "string",
+          "description": "Bounded serialized project scene JSON or color palette JSON (excluding large uploaded image binaries).",
+          "minLength": 2,
+          "maxLength": 180000
+        },
+        "previewDataUrl": {
+          "type": "string",
+          "description": "Optional compact compressed JPEG preview thumbnail.",
+          "maxLength": 80000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "kind", "toolId", "title", "category", "width", "height", "designJson", "createdAt", "updatedAt"]
+    },
+    "WritingDocument": {
+      "title": "WritingDocument",
+      "description": "Private Shared Writing Workspace document saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Document title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "folder": {
+          "type": "string",
+          "description": "Folder name for organizing drafts.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "toolId": {
+          "type": "string",
+          "description": "Originating Writing & Language tool ID or 'shared-workspace'.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "content": {
+          "type": "string",
+          "description": "Plain-text document content.",
+          "minLength": 0,
+          "maxLength": 250000
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Word count snapshot."
+        },
+        "charCount": {
+          "type": "integer",
+          "description": "Character count snapshot."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the draft is starred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "folder", "toolId", "content", "wordCount", "charCount", "favorite", "createdAt", "updatedAt"]
+    },
+    "WritingVocabState": {
+      "title": "WritingVocabState",
+      "description": "Vocabulary Builder progress, favorite/mastered word lists, saved captions, and daily challenge status.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "favoriteWords": {
+          "type": "array",
+          "description": "Up to 150 favorite vocabulary word IDs."
+        },
+        "masteredWords": {
+          "type": "array",
+          "description": "Up to 150 mastered vocabulary word IDs."
+        },
+        "savedCaptions": {
+          "type": "array",
+          "description": "Up to 50 saved social/brand captions."
+        },
+        "quizCorrect": {
+          "type": "integer",
+          "description": "Cumulative quiz correct answers."
+        },
+        "quizTotal": {
+          "type": "integer",
+          "description": "Cumulative quiz questions answered."
+        },
+        "dailyChallengeDate": {
+          "type": "string",
+          "description": "ISO date of daily challenge progress (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dailyChallengeCompleted": {
+          "type": "boolean",
+          "description": "Whether daily challenge for dailyChallengeDate is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "favoriteWords", "masteredWords", "savedCaptions", "quizCorrect", "quizTotal", "dailyChallengeDate", "dailyChallengeCompleted", "createdAt", "updatedAt"]
+    },
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Personal Education & Study learning progress metrics, streaks, completed lessons, vocabulary/spelling mastery, and study minutes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Up to 100 completed English lesson IDs."
+        },
+        "grammarCorrect": {
+          "type": "integer",
+          "description": "Total correct grammar answers."
+        },
+        "grammarAttempted": {
+          "type": "integer",
+          "description": "Total attempted grammar questions."
+        },
+        "mathCorrect": {
+          "type": "integer",
+          "description": "Total correct math practice answers."
+        },
+        "mathAttempted": {
+          "type": "integer",
+          "description": "Total attempted math practice questions."
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Number of quizzes completed."
+        },
+        "quizBestPercent": {
+          "type": "integer",
+          "description": "Highest quiz percentage achieved (0-100)."
+        },
+        "vocabLearnedIds": {
+          "type": "array",
+          "description": "Up to 200 learned vocabulary word IDs."
+        },
+        "vocabDifficultIds": {
+          "type": "array",
+          "description": "Up to 200 difficult vocabulary word IDs."
+        },
+        "vocabFavoriteIds": {
+          "type": "array",
+          "description": "Up to 200 favorite vocabulary word IDs."
+        },
+        "spellingCorrect": {
+          "type": "integer",
+          "description": "Total correct spelling exercises."
+        },
+        "spellingAttempted": {
+          "type": "integer",
+          "description": "Total attempted spelling exercises."
+        },
+        "spellingDifficultIds": {
+          "type": "array",
+          "description": "Up to 200 difficult spelling word IDs."
+        },
+        "readingCompletedIds": {
+          "type": "array",
+          "description": "Up to 100 completed reading passage IDs."
+        },
+        "studyMinutesTotal": {
+          "type": "integer",
+          "description": "Cumulative logged study minutes."
+        },
+        "dailyPoints": {
+          "type": "integer",
+          "description": "Cumulative Daily Challenge points earned."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Consecutive daily learning challenge streak."
+        },
+        "lastChallengeDate": {
+          "type": "string",
+          "description": "Last completed daily challenge date (YYYY-MM-DD or empty).",
+          "maxLength": 10
+        },
+        "completedChallengeDates": {
+          "type": "array",
+          "description": "Up to 366 completed daily challenge date strings."
+        },
+        "favoriteLessonIds": {
+          "type": "array",
+          "description": "Up to 100 bookmarked lesson IDs."
+        },
+        "recentLessonIds": {
+          "type": "array",
+          "description": "Up to 30 recently opened lesson IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "completedLessonIds",
+        "grammarCorrect",
+        "grammarAttempted",
+        "mathCorrect",
+        "mathAttempted",
+        "quizzesCompleted",
+        "quizBestPercent",
+        "vocabLearnedIds",
+        "vocabDifficultIds",
+        "vocabFavoriteIds",
+        "spellingCorrect",
+        "spellingAttempted",
+        "spellingDifficultIds",
+        "readingCompletedIds",
+        "studyMinutesTotal",
+        "dailyPoints",
+        "dailyStreak",
+        "lastChallengeDate",
+        "completedChallengeDates",
+        "favoriteLessonIds",
+        "recentLessonIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyCustomQuiz": {
+      "title": "StudyCustomQuiz",
+      "description": "User-authored custom interactive quiz with up to 40 questions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Quiz title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subject": {
+          "type": "string",
+          "description": "Quiz subject.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Difficult"],
+          "description": "Quiz difficulty level."
+        },
+        "timeLimitSeconds": {
+          "type": "integer",
+          "description": "Optional quiz time limit in seconds (0 = untimed)."
+        },
+        "questions": {
+          "type": "array",
+          "description": "Array of up to 40 quiz question objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "subject", "difficulty", "timeLimitSeconds", "questions", "createdAt", "updatedAt"]
+    },
+    "StudyTimetableSession": {
+      "title": "StudyTimetableSession",
+      "description": "Weekly study timetable session entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Study subject name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "day": {
+          "type": "string",
+          "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "description": "Day of week."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time (HH:MM 24h).",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Session duration in minutes."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"],
+          "description": "Priority level."
+        },
+        "roomOrNote": {
+          "type": "string",
+          "description": "Room, location, or study focus note.",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "subject", "day", "startTime", "durationMinutes", "priority", "roomOrNote", "createdAt", "updatedAt"]
+    },
+    "StudyPlanTask": {
+      "title": "StudyPlanTask",
+      "description": "Study goal, chapter/topic revision task, and logged study duration.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "goalTitle": {
+          "type": "string",
+          "description": "Parent study goal name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "chapterTopic": {
+          "type": "string",
+          "description": "Chapter or topic title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Deadline date (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated revision duration in minutes."
+        },
+        "loggedMinutes": {
+          "type": "integer",
+          "description": "Actual logged study minutes."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion toggle."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Revision notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "goalTitle", "subject", "chapterTopic", "dueDate", "estimatedMinutes", "loggedMinutes", "completed", "notes", "createdAt", "updatedAt"]
+    },
+    "StudyExamItem": {
+      "title": "StudyExamItem",
+      "description": "Tracked upcoming exam countdown with revision milestones.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examName": {
+          "type": "string",
+          "description": "Exam title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subject": {
+          "type": "string",
+          "description": "Exam subject.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "examDateTime": {
+          "type": "string",
+          "description": "Local exam date/time string (YYYY-MM-DDTHH:MM).",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Up to 15 revision milestone objects."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Exam preparation notes.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "examName", "subject", "examDateTime", "milestones", "notes", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Personal calendar event with optional time window, reminder, category, and notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Event title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO date key (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Optional start time (HH:MM) or empty string.",
+          "maxLength": 5
+        },
+        "endTime": {
+          "type": "string",
+          "description": "Optional end time (HH:MM) or empty string.",
+          "maxLength": 5
+        },
+        "reminderMinutes": {
+          "type": "integer",
+          "description": "Minutes before event for reminder (-1 for none, up to 10080)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Personal", "Work", "Appointment", "Birthday", "Reminder"],
+          "description": "Event category."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional event notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "dateKey", "startTime", "endTime", "reminderMinutes", "category", "notes", "createdAt", "updatedAt"]
+    },
+    "EntertainmentProgress": {
+      "title": "EntertainmentProgress",
+      "description": "Personal Entertainment & Fun scores, daily challenge streaks, saved favorite/reported jokes, and recent activity history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative Entertainment & Fun score."
+        },
+        "riddlesSolved": {
+          "type": "integer",
+          "description": "Number of riddles solved."
+        },
+        "teasersSolved": {
+          "type": "integer",
+          "description": "Number of brain teasers solved."
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Number of fun quizzes completed."
+        },
+        "triviaBestScore": {
+          "type": "integer",
+          "description": "Highest Trivia round score achieved."
+        },
+        "wordBestScore": {
+          "type": "integer",
+          "description": "Highest Word Games score achieved."
+        },
+        "memoryBestLevel": {
+          "type": "integer",
+          "description": "Highest Memory Games level cleared."
+        },
+        "puzzlesSolved": {
+          "type": "integer",
+          "description": "Number of puzzles solved."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Consecutive daily entertainment challenge streak."
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "description": "Last completed daily challenge date (YYYY-MM-DD or empty string).",
+          "maxLength": 10
+        },
+        "completedDailyKeys": {
+          "type": "array",
+          "description": "Up to 250 completed daily challenge keys (YYYY-MM-DD:type)."
+        },
+        "favoriteJokeIds": {
+          "type": "array",
+          "description": "Up to 150 favorite clean joke IDs."
+        },
+        "reportedJokeIds": {
+          "type": "array",
+          "description": "Up to 100 locally flagged joke IDs hidden from feed."
+        },
+        "recentHistory": {
+          "type": "array",
+          "description": "Up to 30 recent entertainment game session summaries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "totalScore",
+        "riddlesSolved",
+        "teasersSolved",
+        "quizzesCompleted",
+        "triviaBestScore",
+        "wordBestScore",
+        "memoryBestLevel",
+        "puzzlesSolved",
+        "dailyStreak",
+        "lastDailyDate",
+        "completedDailyKeys",
+        "favoriteJokeIds",
+        "reportedJokeIds",
+        "recentHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EntertainmentWheel": {
+      "title": "EntertainmentWheel",
+      "description": "Custom Spin the Wheel configuration with up to 32 colored slices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Wheel title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "slices": {
+          "type": "array",
+          "description": "2 to 32 wheel slice objects with id, label, and color."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "slices", "createdAt", "updatedAt"]
+    },
+    "TriviaLeaderboardEntry": {
+      "title": "TriviaLeaderboardEntry",
+      "description": "Verified personal-best Trivia score entry (no PII/email).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the verified player.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public player display label (no email/PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"],
+          "description": "Trivia difficulty level."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Verified Trivia score."
+        },
+        "accuracyPercent": {
+          "type": "integer",
+          "description": "Accuracy percentage (0-100)."
+        },
+        "questionsCount": {
+          "type": "integer",
+          "description": "Questions in round (1-30)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "displayName", "difficulty", "score", "accuracyPercent", "questionsCount", "createdAt", "updatedAt"]
+    },
+    "SocialWorkspaceItem": {
+      "title": "SocialWorkspaceItem",
+      "description": "Private saved Social Media Tools output (caption, hashtags, bio, username, post idea, or YouTube description) organized in user folders.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["caption", "hashtags", "bio", "username", "post-idea", "youtube-description"],
+          "description": "Social content item type."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["Instagram", "TikTok", "YouTube", "X / Twitter", "LinkedIn", "Facebook", "Threads", "General"],
+          "description": "Target social media platform."
+        },
+        "toolId": {
+          "type": "string",
+          "description": "Originating Social Media tool ID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "description": "User-editable item title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "folder": {
+          "type": "string",
+          "description": "Folder name for organizing saved social assets.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "content": {
+          "type": "string",
+          "description": "Saved social caption, hashtags, bio, username, idea, or description text.",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 30 keyword or hashtag labels."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the saved social item is starred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "kind", "platform", "toolId", "title", "folder", "content", "tags", "favorite", "createdAt", "updatedAt"]
+    },
+    "SocialCalendarPost": {
+      "title": "SocialCalendarPost",
+      "description": "Scheduled, draft, published, or cancelled social media content calendar entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Post title or hook.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Post caption, script summary, or brief.",
+          "maxLength": 2500
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["Instagram", "TikTok", "YouTube", "X / Twitter", "LinkedIn", "Facebook", "Threads"],
+          "description": "Target social platform."
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["Reel / Short", "Carousel", "Single Post", "Story", "Video", "Thread / Text", "Live"],
+          "description": "Format of the social post."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Scheduled ISO date (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "description": "Scheduled 24h time (HH:MM).",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "published", "draft", "cancelled"],
+          "description": "Post lifecycle status."
+        },
+        "folder": {
+          "type": "string",
+          "description": "Campaign or folder grouping.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional hashtags, CTA, or production notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "description", "platform", "contentType", "dateKey", "time", "status", "folder", "notes", "createdAt", "updatedAt"]
+    },
+    "CareerItem": {
+      "title": "CareerItem",
+      "description": "Private Career & Productivity workspace record (CV, application letter, bio, to-do task, daily plan, goal, meeting notes, checklist, project plan, or habit tracker).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toolType": {
+          "type": "string",
+          "enum": ["cv", "letter", "bio", "todo", "daily-plan", "goal", "meeting", "checklist", "project", "habit", "business-plan"],
+          "description": "Career & Productivity tool kind."
+        },
+        "title": {
+          "type": "string",
+          "description": "Record display title.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle or filter status label.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Optional ISO date string (YYYY-MM-DD or empty string).",
+          "maxLength": 10
+        },
+        "progress": {
+          "type": "integer",
+          "description": "Completion progress percentage (0-100)."
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Bounded serialized JSON payload for the specific career or productivity item.",
+          "minLength": 2,
+          "maxLength": 150000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "toolType", "title", "status", "dateKey", "progress", "payloadJson", "createdAt", "updatedAt"]
+    },
+    "DashboardPreferences": {
+      "title": "DashboardPreferences",
+      "description": "Private personalized dashboard layout, sections visibility, hidden categories, quick access tools, interest categories, card layout, and tool usage metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sectionOrder": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ordered list of homepage dashboard section IDs."
+        },
+        "hiddenSections": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Dashboard section IDs hidden by the user."
+        },
+        "hiddenCategories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Category IDs hidden from the user's dashboard."
+        },
+        "quickAccessTools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "User-curated quick access tool IDs."
+        },
+        "favoriteOrder": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Custom display order for favourite tool IDs."
+        },
+        "interestCategories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "User-selected category interests used alongside actual usage for recommendations."
+        },
+        "cardLayout": {
+          "type": "string",
+          "enum": ["grid", "compact", "detailed"],
+          "description": "Preferred tool card presentation layout on dashboard."
+        },
+        "toolUsageJson": {
+          "type": "string",
+          "description": "Bounded serialized JSON map of toolId to usage open count.",
+          "minLength": 2,
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "sectionOrder", "hiddenSections", "hiddenCategories", "quickAccessTools", "favoriteOrder", "interestCategories", "cardLayout", "toolUsageJson", "createdAt", "updatedAt"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "Private saved LifeHub AI Assistant conversation thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "categoryFocus": {
+          "type": "string",
+          "enum": ["general", "writing", "education", "business", "productivity", "technology"],
+          "description": "Active LifeHub AI topic category."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Truncated preview of latest message.",
+          "maxLength": 240
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages stored in this conversation."
+        },
+        "messagesJson": {
+          "type": "string",
+          "description": "Bounded serialized JSON array of chat messages and validated tool recommendations.",
+          "minLength": 2,
+          "maxLength": 200000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "categoryFocus", "lastMessagePreview", "messageCount", "messagesJson", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Private LifeHub Notification Centre entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification body text.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["account", "new-tools", "features", "document-reminder", "task-reminder", "ai-updates", "security", "system"],
+          "description": "Notification category."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["info", "success", "warning", "error"],
+          "description": "Severity/style level."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the user has read this notification."
+        },
+        "targetRoute": {
+          "type": "string",
+          "description": "Optional in-app hash route opened when clicked.",
+          "maxLength": 120
+        },
+        "actionLabel": {
+          "type": "string",
+          "description": "Optional action label.",
+          "maxLength": 40
+        },
+        "dedupKey": {
+          "type": "string",
+          "description": "Optional deduplication key.",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "message", "category", "type", "read", "targetRoute", "actionLabel", "dedupKey", "createdAt", "updatedAt"]
+    },
+    "NotificationSettings": {
+      "title": "NotificationSettings",
+      "description": "Private Notification Centre category preferences and reminder toggles.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabledCategories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Enabled notification category slugs."
+        },
+        "taskRemindersEnabled": {
+          "type": "boolean",
+          "description": "Enable reminders derived from real tasks, plans, and exams."
+        },
+        "documentRemindersEnabled": {
+          "type": "boolean",
+          "description": "Enable reminders derived from saved workspace documents."
+        },
+        "inAppToastsEnabled": {
+          "type": "boolean",
+          "description": "Show in-app toast banners when new alerts arrive."
+        },
+        "browserPushEnabled": {
+          "type": "boolean",
+          "description": "Deliver browser notifications when browser permission is granted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "enabledCategories", "taskRemindersEnabled", "documentRemindersEnabled", "inAppToastsEnabled", "browserPushEnabled", "createdAt", "updatedAt"]
+    },
+    "SupportFeedback": {
+      "title": "SupportFeedback",
+      "description": "Private user-submitted Help Centre support request, bug report, feature suggestion, or feedback record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the submitting user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["bug", "feature", "assistance", "feedback"],
+          "description": "Support or feedback category."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Short summary subject.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed description or feedback message.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "Optional contact email.",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted"],
+          "description": "Initial record submission status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "kind", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "WorkspaceFolder": {
+      "title": "WorkspaceFolder",
+      "description": "Private user-created Personal Workspace folder storing folder metadata and bounded assigned item keys.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Folder name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short folder description.",
+          "maxLength": 240
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["blue", "violet", "slate", "emerald"],
+          "description": "Folder accent style."
+        },
+        "itemKeys": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Bounded list of assigned workspace item keys (kind:id)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "name", "description", "accent", "itemKeys", "createdAt", "updatedAt"]
+    },
+    "WorkspaceCloudFile": {
+      "title": "WorkspaceCloudFile",
+      "description": "Private Personal Workspace file metadata pointing to a verified user-isolated Firebase Storage object.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display filename.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type of the uploaded file.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Measured file size in bytes (max 25 MB)."
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Firebase Storage object path scoped to users/{uid}/workspace/.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "storageUrl": {
+          "type": "string",
+          "description": "Verified HTTPS Firebase Storage download URL.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "name", "mimeType", "sizeBytes", "storagePath", "storageUrl", "createdAt", "updatedAt"]
+    },
+    "AICreation": {
+      "title": "AICreation",
+      "description": "Private saved LifeHub AI Assistant creation or bookmarked response output.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Creation title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt that produced the output.",
+          "maxLength": 1000
+        },
+        "content": {
+          "type": "string",
+          "description": "Saved generated AI response content.",
+          "minLength": 1,
+          "maxLength": 40000
+        },
+        "categoryFocus": {
+          "type": "string",
+          "enum": ["general", "writing", "education", "business", "productivity", "technology"],
+          "description": "Topic focus when created."
+        },
+        "sourceConvId": {
+          "type": "string",
+          "description": "Optional conversation ID from which this creation was saved.",
+          "maxLength": 128
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether starred inside My AI Creations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "prompt", "content", "categoryFocus", "sourceConvId", "favorite", "createdAt", "updatedAt"]
+    },
+    "SharedItem": {
+      "title": "SharedItem",
+      "description": "Explicitly published public snapshot of a user design, palette, writing draft, or AI creation with owner-controlled revocation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who explicitly created and owns this share link.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceKey": {
+          "type": "string",
+          "description": "Workspace item key reference (e.g. design:id, wall:id).",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "itemKind": {
+          "type": "string",
+          "enum": ["graphic", "wallpaper", "image", "palette", "writing", "ai", "document-summary"],
+          "description": "Type of shared LifeHub creation."
+        },
+        "title": {
+          "type": "string",
+          "description": "Public display title of the shared creation.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Non-PII category or dimension subtitle.",
+          "maxLength": 160
+        },
+        "toolId": {
+          "type": "string",
+          "description": "Origin LifeHub tool ID so recipients can try the tool.",
+          "maxLength": 64
+        },
+        "previewDataUrl": {
+          "type": "string",
+          "description": "Optional compressed data:image/* preview snapshot.",
+          "maxLength": 180000
+        },
+        "paletteColors": {
+          "type": "array",
+          "description": "Optional list of hex color strings for shared color palettes.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contentText": {
+          "type": "string",
+          "description": "Optional text snapshot explicitly authorized for public viewing.",
+          "maxLength": 40000
+        },
+        "revoked": {
+          "type": "boolean",
+          "description": "Whether the owner has revoked public access to this link."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "sourceKey", "itemKind", "title", "subtitle", "toolId", "previewDataUrl", "paletteColors", "contentText", "revoked", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user preferences, favorites, and recent tools."
+    },
+    "/users/{userId}/calendarNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/CalendarNote" },
+      "description": "Owner-isolated calendar notes subcollection."
+    },
+    "/users/{userId}/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Owner-isolated full calendar events subcollection."
+    },
+    "/users/{userId}/flashcardDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Owner-isolated custom flashcard decks subcollection."
+    },
+    "/users/{userId}/wallpaperCreations/{creationId}": {
+      "schema": { "$ref": "#/entities/WallpaperCreation" },
+      "description": "Owner-isolated saved Wallpaper Studio creations subcollection."
+    },
+    "/users/{userId}/inventoryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Owner-isolated stock inventory items subcollection."
+    },
+    "/users/{userId}/expenseEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/ExpenseEntry" },
+      "description": "Owner-isolated business expense entries subcollection."
+    },
+    "/users/{userId}/documentHistory/{docRecordId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "Owner-isolated PDF & Document workspace metadata history subcollection."
+    },
+    "/users/{userId}/graphicDesigns/{designId}": {
+      "schema": { "$ref": "#/entities/GraphicDesignProject" },
+      "description": "Owner-isolated saved Graphic Design Studio projects and palettes subcollection."
+    },
+    "/users/{userId}/writingDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/WritingDocument" },
+      "description": "Owner-isolated Shared Writing Workspace drafts and documents."
+    },
+    "/users/{userId}/writingVocab/{vocabKey}": {
+      "schema": { "$ref": "#/entities/WritingVocabState" },
+      "description": "Owner-isolated vocabulary learning progress, favorite words, and saved captions."
+    },
+    "/users/{userId}/studyState/{stateKey}": {
+      "schema": { "$ref": "#/entities/StudyProgress" },
+      "description": "Owner-isolated Education & Study personal progress metrics, streaks, and vocabulary/reading history."
+    },
+    "/users/{userId}/studyCustomQuizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/StudyCustomQuiz" },
+      "description": "Owner-isolated custom interactive quizzes."
+    },
+    "/users/{userId}/studyTimetable/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudyTimetableSession" },
+      "description": "Owner-isolated weekly study timetable sessions."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanTask" },
+      "description": "Owner-isolated study goals, revision tasks, and logged study minutes."
+    },
+    "/users/{userId}/studyExams/{examId}": {
+      "schema": { "$ref": "#/entities/StudyExamItem" },
+      "description": "Owner-isolated upcoming exam countdowns and revision milestones."
+    },
+    "/users/{userId}/entertainmentState/{stateKey}": {
+      "schema": { "$ref": "#/entities/EntertainmentProgress" },
+      "description": "Owner-isolated Entertainment & Fun personal progress, streaks, joke preferences, and recent scores."
+    },
+    "/users/{userId}/entertainmentWheels/{wheelId}": {
+      "schema": { "$ref": "#/entities/EntertainmentWheel" },
+      "description": "Owner-isolated custom Spin the Wheel configurations."
+    },
+    "/users/{userId}/socialWorkspaceItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SocialWorkspaceItem" },
+      "description": "Owner-isolated Social Media Shared Content Workspace saved items organized in folders."
+    },
+    "/users/{userId}/socialCalendarPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialCalendarPost" },
+      "description": "Owner-isolated Social Media Content Calendar Maker scheduled and draft posts."
+    },
+    "/users/{userId}/careerItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CareerItem" },
+      "description": "Owner-isolated Career & Productivity workspace records (CVs, letters, bios, tasks, plans, goals, meetings, checklists, projects, and habits)."
+    },
+    "/users/{userId}/dashboardPrefs/{prefId}": {
+      "schema": { "$ref": "#/entities/DashboardPreferences" },
+      "description": "Owner-isolated Personalized Dashboard configuration, layout, section order, and tool usage metrics."
+    },
+    "/users/{userId}/aiConversations/{convId}": {
+      "schema": { "$ref": "#/entities/AIConversation" },
+      "description": "Owner-isolated saved LifeHub AI Assistant conversation history."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Owner-isolated Notification Centre records."
+    },
+    "/users/{userId}/notificationSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/NotificationSettings" },
+      "description": "Owner-isolated Notification Centre category preferences and reminder toggles."
+    },
+    "/users/{userId}/supportFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/SupportFeedback" },
+      "description": "Owner-isolated Help Centre support requests and feedback submissions."
+    },
+    "/users/{userId}/workspaceFolders/{folderId}": {
+      "schema": { "$ref": "#/entities/WorkspaceFolder" },
+      "description": "Owner-isolated Personal Workspace folders and item assignments."
+    },
+    "/users/{userId}/workspaceFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/WorkspaceCloudFile" },
+      "description": "Owner-isolated Personal Workspace cloud file records backed by Firebase Storage."
+    },
+    "/users/{userId}/aiCreations/{creationId}": {
+      "schema": { "$ref": "#/entities/AICreation" },
+      "description": "Owner-isolated bookmarked LifeHub AI creations."
+    },
+    "/triviaLeaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/TriviaLeaderboardEntry" },
+      "description": "Verified personal-best Trivia scores submitted by signed-in LifeHub users (entryId = uid + '_' + difficulty)."
+    },
+    "/sharedItems/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedItem" },
+      "description": "Owner-controlled revocable public snapshots of explicitly shared LifeHub creations."
+    }
+  }
+}

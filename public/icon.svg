@@ -1,0 +1,158 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Midnight Navy Base -->
+    <linearGradient id="lhBgBase" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E2242" />
+      <stop offset="50%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#050D1A" />
+    </linearGradient>
+
+    <!-- Electric Blue & Royal Violet Ambient Glows -->
+    <radialGradient id="lhGlowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 220) rotate(42) scale(660)">
+      <stop offset="0%" stop-color="#2878FF" stop-opacity="0.46" />
+      <stop offset="50%" stop-color="#2878FF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#2878FF" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="lhGlowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 800) rotate(-135) scale(680)">
+      <stop offset="0%" stop-color="#7654E8" stop-opacity="0.52" />
+      <stop offset="50%" stop-color="#7654E8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#7654E8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="lhCoreAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 512) scale(380)">
+      <stop offset="0%" stop-color="#2878FF" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#7654E8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#081426" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Soft Top Specular Sheen (no hard edge) -->
+    <radialGradient id="lhTopSheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 40) rotate(90) scale(300 540)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Tile 3D Bevel Rim -->
+    <linearGradient id="lhTileRim" x1="120" y1="60" x2="904" y2="964" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EB0FF" stop-opacity="0.58" />
+      <stop offset="35%" stop-color="#2878FF" stop-opacity="0.26" />
+      <stop offset="70%" stop-color="#7654E8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#A890FF" stop-opacity="0.54" />
+    </linearGradient>
+
+    <!-- Orbital Hub & Conduit Gradients -->
+    <linearGradient id="lhOrbitGrad" x1="190" y1="190" x2="834" y2="834" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2878FF" />
+      <stop offset="50%" stop-color="#4F65F4" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+
+    <linearGradient id="lhConduitGrad" x1="250" y1="250" x2="774" y2="774" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B8BFF" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#8768F5" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="lhLGrad" x1="360" y1="340" x2="664" y2="670" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EDF4FF" />
+    </linearGradient>
+
+    <linearGradient id="lhNodeBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A6FF" />
+      <stop offset="100%" stop-color="#2878FF" />
+    </linearGradient>
+    <linearGradient id="lhNodeViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9A80FF" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+
+    <!-- Full-Canvas Glow Filters (prevent any bounding-box clipping) -->
+    <filter id="lhSoftGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="20" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="lhLGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="18" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.157  0 0 0 0 0.471  0 0 0 0 1  0 0 0 0.68 0" result="blueGlow" />
+      <feMerge>
+        <feMergeNode in="blueGlow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="lhSquircleClip">
+      <rect x="24" y="24" width="976" height="976" rx="224" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-Square Icon Surface -->
+  <g clip-path="url(#lhSquircleClip)">
+    <rect x="24" y="24" width="976" height="976" rx="224" fill="url(#lhBgBase)" />
+    <rect x="24" y="24" width="976" height="976" rx="224" fill="url(#lhGlowBlue)" />
+    <rect x="24" y="24" width="976" height="976" rx="224" fill="url(#lhGlowViolet)" />
+    <circle cx="512" cy="512" r="380" fill="url(#lhCoreAura)" />
+    <rect x="24" y="24" width="976" height="420" fill="url(#lhTopSheen)" />
+  </g>
+
+  <!-- Outer Glowing Bevel Edge -->
+  <rect x="27" y="27" width="970" height="970" rx="221" stroke="url(#lhTileRim)" stroke-width="6" />
+
+  <!-- Outer Connected Orbital Hub Ring -->
+  <g filter="url(#lhSoftGlow)">
+    <circle cx="512" cy="512" r="316" stroke="url(#lhOrbitGrad)" stroke-width="24" stroke-opacity="0.94" />
+  </g>
+  <circle cx="512" cy="512" r="242" stroke="url(#lhOrbitGrad)" stroke-width="8" stroke-opacity="0.28" />
+
+  <!-- Symmetric Network Conduits -->
+  <g stroke="url(#lhConduitGrad)" stroke-width="22" stroke-linecap="round" stroke-opacity="0.72">
+    <!-- Cardinal Spoke Conduits -->
+    <line x1="512" y1="196" x2="512" y2="274" />
+    <line x1="828" y1="512" x2="750" y2="512" />
+    <line x1="512" y1="828" x2="512" y2="750" />
+    <line x1="196" y1="512" x2="274" y2="512" />
+    <!-- Diagonal Spoke Conduits connecting directly into the 4 Inner Hub Nodes -->
+    <line x1="288" y1="288" x2="380" y2="380" />
+    <line x1="736" y1="288" x2="644" y2="380" />
+    <line x1="288" y1="736" x2="380" y2="644" />
+    <line x1="736" y1="736" x2="644" y2="644" />
+  </g>
+
+  <!-- Inner Hub Matrix Complementary Links (Top & Right Conduits) -->
+  <path
+    d="M380 380 H644 V644"
+    stroke="url(#lhOrbitGrad)"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.58"
+  />
+
+  <!-- Hidden Architectural "L" Woven Cleanly as the Luminous Primary Circuit -->
+  <g filter="url(#lhLGlow)">
+    <path
+      d="M380 368 V644 H656"
+      stroke="url(#lhLGrad)"
+      stroke-width="58"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- 4 Symmetric Cardinal Orbital Hub Nodes -->
+  <g filter="url(#lhSoftGlow)">
+    <circle cx="512" cy="196" r="38" fill="url(#lhNodeBlue)" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.92" />
+    <circle cx="828" cy="512" r="38" fill="url(#lhNodeViolet)" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.92" />
+    <circle cx="512" cy="828" r="38" fill="url(#lhNodeViolet)" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.92" />
+    <circle cx="196" cy="512" r="38" fill="url(#lhNodeBlue)" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.92" />
+  </g>
+
+  <!-- Top-Right Inner Hub Core Node (Balances the L Geometry) -->
+  <g filter="url(#lhSoftGlow)">
+    <circle cx="644" cy="380" r="46" fill="url(#lhOrbitGrad)" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.94" />
+    <circle cx="644" cy="380" r="16" fill="#FFFFFF" />
+  </g>
+</svg>

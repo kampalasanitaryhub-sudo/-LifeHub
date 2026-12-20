@@ -1,0 +1,73 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap');
+    .wm-title { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+    .wm-tag { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: 0.24em; }
+  </style>
+
+  <defs>
+    <linearGradient id="wmHubGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2878FF" />
+      <stop offset="50%" stop-color="#4E66F4" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+    <linearGradient id="wmBgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1F3C" />
+      <stop offset="55%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#0C132D" />
+    </linearGradient>
+    <radialGradient id="wmGlowCenter" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#2878FF" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#7654E8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#081426" stop-opacity="0" />
+    </radialGradient>
+    <filter id="wmHubGlow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="800">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.45  0 0 0 0 0.98  0 0 0 0.55 0" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wmIconBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10294F" />
+      <stop offset="50%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#1B1642" />
+    </linearGradient>
+    <linearGradient id="wmIconOrbit" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2878FF" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+    <linearGradient id="wmIconRim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EB0FF" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#A890FF" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="640" fill="url(#wmBgDark)" />
+      <rect width="1200" height="640" fill="url(#wmGlowCenter)" />
+      <g transform="translate(524 128) scale(2.375)">
+  <g>
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#wmIconBg)" stroke="url(#wmIconRim)" stroke-width="1.5" />
+    <circle cx="32" cy="32" r="19.5" stroke="url(#wmIconOrbit)" stroke-width="2.4" fill="none" />
+    <g stroke="url(#wmIconOrbit)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.75">
+      <line x1="18" y1="18" x2="24" y2="24" />
+      <line x1="46" y1="18" x2="40" y2="24" />
+      <line x1="18" y1="46" x2="24" y2="40" />
+      <line x1="46" y1="46" x2="40" y2="40" />
+    </g>
+    <path d="M24 24 H40 V40" stroke="url(#wmIconOrbit)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" fill="none" />
+    <path d="M24 23 V40 H41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="32" cy="12.5" r="2.7" fill="#2878FF" stroke="#FFFFFF" stroke-width="1.1" />
+    <circle cx="51.5" cy="32" r="2.7" fill="#7654E8" stroke="#FFFFFF" stroke-width="1.1" />
+    <circle cx="32" cy="51.5" r="2.7" fill="#7654E8" stroke="#FFFFFF" stroke-width="1.1" />
+    <circle cx="12.5" cy="32" r="2.7" fill="#2878FF" stroke="#FFFFFF" stroke-width="1.1" />
+    <circle cx="40" cy="24" r="3.2" fill="url(#wmIconOrbit)" stroke="#FFFFFF" stroke-width="1.2" />
+  </g>
+</g>
+      <text x="600" y="408" text-anchor="middle" font-size="144" class="wm-title">
+        <tspan fill="#FFFFFF">Life</tspan><tspan fill="url(#wmHubGrad)" filter="url(#wmHubGlow)">Hub</tspan>
+      </text>
+      <text x="600" y="472" text-anchor="middle" font-size="26" fill="#AFC4E8" class="wm-tag">YOUR WORLD. ONE HUB.</text>
+    </svg>

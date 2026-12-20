@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeHub — Everything You Need, All in One Place</title>
+    <meta name="description" content="Everything You Need, All in One Place. Free browser-based image, PDF, design, writing, business, study, everyday, entertainment, social media, developer, and career tools." />
+    <meta property="og:title" content="LifeHub — Everything You Need, All in One Place" />
+    <meta property="og:description" content="Free everyday online tools that run privately in your browser. Compress images, merge PDFs, create designs, draft resumes, format code, study, calculate, and more." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LifeHub — Everything You Need, All in One Place" />
+    <meta name="twitter:description" content="Free browser-based everyday utility suite with 150+ image, PDF, design, writing, business, study, developer, and career tools." />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    <meta name="theme-color" content="#081426" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LifeHub" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LifeHub",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Free browser-based everyday tools for images, PDFs, graphic design, writing, business math, study, developer utilities, and career planning.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('lifehub_theme');
+        var isDark = savedTheme === 'system'
+          ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          : savedTheme !== 'light';
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+        }
+        var savedAccent = localStorage.getItem('lifehub_accent_color');
+        if (savedAccent === 'electric-blue' || savedAccent === 'royal-violet' || savedAccent === 'blue-violet') {
+          document.documentElement.setAttribute('data-accent', savedAccent);
+        }
+        var savedPreset = localStorage.getItem('lifehub_theme_preset');
+        if (savedPreset) {
+          document.documentElement.setAttribute('data-color-preset', savedPreset);
+        }
+        var savedBg = localStorage.getItem('lifehub_bg_appearance');
+        if (savedBg) {
+          document.documentElement.setAttribute('data-bg-appearance', savedBg);
+        }
+        var savedCard = localStorage.getItem('lifehub_card_appearance');
+        if (savedCard) {
+          document.documentElement.setAttribute('data-card-appearance', savedCard);
+        }
+        var savedFontSize = localStorage.getItem('lifehub_font_size');
+        if (savedFontSize === 'small') {
+          document.documentElement.style.fontSize = '14.5px';
+          document.documentElement.setAttribute('data-font-size', 'small');
+        } else if (savedFontSize === 'large') {
+          document.documentElement.style.fontSize = '17.5px';
+          document.documentElement.setAttribute('data-font-size', 'large');
+        }
+        var savedLang = localStorage.getItem('lifehub_language');
+        if (savedLang) {
+          document.documentElement.lang = savedLang;
+          document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) {}
+      // Google Consent Mode v2 default-denied baseline (no AdSense script loads without consent & configuration)
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-[#081426] dark:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

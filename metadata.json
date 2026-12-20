@@ -1,0 +1,6 @@
+{
+  "name": "LifeHub",
+  "description": "Everything You Need, All in One Place. Free browser-based image, PDF, design, writing, business, study, everyday, entertainment, social media, developer, and career tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

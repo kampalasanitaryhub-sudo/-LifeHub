@@ -1,0 +1,52 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap');
+    .wm-title { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+    .wm-tag { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: 0.24em; }
+  </style>
+
+  <defs>
+    <linearGradient id="wmHubGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2878FF" />
+      <stop offset="50%" stop-color="#4E66F4" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+    <linearGradient id="wmBgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1F3C" />
+      <stop offset="55%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#0C132D" />
+    </linearGradient>
+    <radialGradient id="wmGlowCenter" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#2878FF" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#7654E8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#081426" stop-opacity="0" />
+    </radialGradient>
+    <filter id="wmHubGlow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="800">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.45  0 0 0 0 0.98  0 0 0 0.55 0" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wmIconBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10294F" />
+      <stop offset="50%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#1B1642" />
+    </linearGradient>
+    <linearGradient id="wmIconOrbit" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2878FF" />
+      <stop offset="100%" stop-color="#7654E8" />
+    </linearGradient>
+    <linearGradient id="wmIconRim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EB0FF" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#A890FF" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+
+      <text x="600" y="176" text-anchor="middle" font-size="136" class="wm-title">
+        <tspan fill="#081426">Life</tspan><tspan fill="url(#wmHubGrad)">Hub</tspan>
+      </text>
+      <text x="600" y="236" text-anchor="middle" font-size="24" fill="#4B6288" class="wm-tag">YOUR WORLD. ONE HUB.</text>
+    </svg>
